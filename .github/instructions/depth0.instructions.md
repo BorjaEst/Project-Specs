@@ -69,7 +69,7 @@ If yes, add a citation, mark an inference with `[INFERRED]` and a brief reasonin
 
 #### Rule 6 — Collect Assumptions
 
-Maintain a running **Assumptions Log** in the dedicated `## 8. Assumptions Log` section of the north-star document, or its corresponding section when the blueprint specifies a different structure.
+Maintain a running **Assumptions Log** in the dedicated `## 8. Assumptions Log` section of the north-star document, or its corresponding section when the `references/blueprint.md` specifies a different structure.
 Every `[ASSUMPTION]` tag in the body must have a corresponding entry in that section.
 
 #### Rule 7 — Never Present Uncertainty as Confidence
@@ -113,7 +113,7 @@ Do NOT skip or compress phases.
 
 1. **Draft one section at a time**, showing each to the user for review before proceeding to the next.
 
-2. **Use the blueprint's structure when specified; otherwise use the [upstream North Star format](https://github.com/microsoft/PromptKit/blob/074dc8dc51e08f0f9890c652a9d0b17584f7ef41/formats/north-star-document.md)**, whose default headings are:
+2. **Use the `references/blueprint.md`'s structure when specified; otherwise use the [upstream North Star format](https://github.com/microsoft/PromptKit/blob/074dc8dc51e08f0f9890c652a9d0b17584f7ef41/formats/north-star-document.md)**, whose default headings are:
    - `## 1. Executive Summary`
    - `## 2. Problem Statement / Motivation`
    - `## 3. Current State`
@@ -180,4 +180,4 @@ Before presenting the completed document, verify:
 - [ ] Non-goals are explicitly stated
 - [ ] The document is calibrated for the established intended audience
 - [ ] Hedged language is used for inferential claims
-- [ ] The Sources Consulted section, or its blueprint equivalent, is complete
+- [ ] The Sources Consulted section, or its `references/blueprint.md` equivalent, is complete

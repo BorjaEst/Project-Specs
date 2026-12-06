@@ -15,7 +15,7 @@ Express how the D1 functional definition is realized through a coherent logical 
 
 ## Scope and Applicability
 
-Use the blueprint's content and organization; the concerns below are authoring obligations, not mandatory specification chapters or an engineering workflow.
+Use the `references/blueprint.md`'s content and organization; the concerns below are authoring obligations, not mandatory specification chapters or an engineering workflow.
 
 ## Requirements and Rules
 
@@ -80,7 +80,7 @@ Support diagrams with enough text, tables or formal definitions to interpret the
 Use established notation, including PlantUML, mathematical notation and tables where appropriate.
 Diagram types are options, not architectural patterns or required chapters.
 Make relationship direction, exchanged items, guards and timing meanings clear; boxes and arrows alone do not define a contract.
-Let the requested artifact and blueprint determine diagram placement and embedding.
+Let the requested artifact and `references/blueprint.md` determine diagram placement and embedding.
 
 Keep shared definitions authoritative and explain correspondences between views, including many-to-many mappings.
 Check that names, quantities, responsibilities, interactions, states and constraints describe the same system.
@@ -122,7 +122,7 @@ Existing technical mappings may be referenced with their origin; they do not jus
 
 - [SEBoK — Logical Architecture](https://sebokwiki.org/wiki/Logical_Architecture), revision 78376, lead authors Alan Faisandier and Garry Roedler: functional, behavioral and temporal models, semantic representations, granularity and pitfalls.
 - [NASA Systems Engineering Handbook, SP-2016-6105 Rev 2, §4.3](https://www.nasa.gov/reference/4-3-logical-decomposition/) and [§4.0](https://www.nasa.gov/reference/4-0-system-design-processes/): architectural relationships, functional/requirement allocation, derived requirements, rationale and iterative refinement.
-- SEI Views and Beyond: [approach brochure](https://sei.cmu.edu/library/views-and-beyond-the-sei-approach-for-architecture-documentation/) (2018) and [documentation template](https://sei.cmu.edu/library/views-and-beyond-documentation-template/) (05 February 2006): stakeholder-relevant views, supporting semantics and information across views; the template is not adopted as the blueprint.
+- SEI Views and Beyond: [approach brochure](https://sei.cmu.edu/library/views-and-beyond-the-sei-approach-for-architecture-documentation/) (2018) and [documentation template](https://sei.cmu.edu/library/views-and-beyond-documentation-template/) (05 February 2006): stakeholder-relevant views, supporting semantics and information across views; the template is not adopted as the `references/blueprint.md`.
 - Bachmann et al., [Documenting Behavior, CMU/SEI-2002-TN-001](https://sei.cmu.edu/library/documenting-software-architecture-documenting-behavior/), §§2–6: interactions, ordering, state and complementary behavioral representations.
 - Nord et al., [A Structured Approach for Reviewing Architecture Documentation, CMU/SEI-2009-TN-030](https://sei.cmu.edu/library/a-structured-approach-for-reviewing-architecture-documentation/), §§2–4: review purpose, stakeholder questions, evidence and documentation fitness for use.
 

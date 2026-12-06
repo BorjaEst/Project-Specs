@@ -22,7 +22,7 @@ It's the companion to [Reviewing a Change](https://github.com/Fission-AI/OpenSpe
 ## Scope and Applicability
 
 Use the project or feature name, description, existing context, constraints, stakeholders and intended audience from the request and project documents as inputs.
-Follow the blueprint's document structure; the examples below illustrate requirement and scenario blocks rather than impose a complete document template.
+Follow the `references/blueprint.md`'s document structure; the examples below illustrate requirement and scenario blocks rather than impose a complete document template.
 
 ## Governing Principles
 

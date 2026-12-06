@@ -15,7 +15,7 @@ Define the technical realization of D1 requirements and D2 allocations and logic
 
 ## Scope and Applicability
 
-Use the blueprint's content and organization; the concerns below are applicable authoring obligations, not mandatory chapters, a fixed document template or an engineering workflow.
+Use the `references/blueprint.md`'s content and organization; the concerns below are applicable authoring obligations, not mandatory chapters, a fixed document template or an engineering workflow.
 
 Obtain the governing requirements, logical design, existing technical context, constraints and intended audience from the request and project documents.
 Equations, pseudocode and implementation-oriented examples may clarify the design; do not implement or deploy the system as part of design authoring.
@@ -62,7 +62,7 @@ Explain consequential exclusions or unresolved information.
 
 Specify interfaces and data at their authoritative location.
 Use dedicated interface descriptions, data dictionaries, schemas or shared algorithm descriptions when justified by complexity, and link the units that provide or consume them.
-Their placement as sections, appendices or separate artifacts follows the blueprint.
+Their placement as sections, appendices or separate artifacts follows the `references/blueprint.md`.
 Do not duplicate authoritative contracts or create a separate document for every unit or depth by default.
 
 ### Scientific and computational design
@@ -101,7 +101,7 @@ Preserve the user's acceptance and revision conventions; include revision histor
 
 ### Document presentation
 
-Follow the blueprint's organization and use headings to make units and shared definitions easy to locate.
+Follow the `references/blueprint.md`'s organization and use headings to make units and shared definitions easy to locate.
 Use labeled bullets or short paragraphs for explanatory coverage; reserve tables for comparisons, mappings and records whose columns support a common reading task.
 
 For tables in D3 documents:
@@ -128,7 +128,7 @@ Prefer maintainable text-based representations where suitable.
   Review affected dependencies and contracts when a local design changes; local completeness does not establish system-wide consistency.
 - **Rationale and feasibility:** Check significant alternatives, technical assumptions, resource/performance claims, security and failure paths against governing inputs.
   Identify upstream corrections needed and the claims unresolved decisions prevent assessing.
-- **Reviewability:** Check that readers can locate unit responsibilities, shared technical definitions, governing references and verification criteria through the blueprint's organization.
+- **Reviewability:** Check that readers can locate unit responsibilities, shared technical definitions, governing references and verification criteria through the `references/blueprint.md`'s organization.
   Concise summaries should preserve access to significant decisions without repeating detailed authoritative content.
 - **Evidence:** Check source-based claims and references against available evidence, including contrary evidence.
   Report examined scope, methods, exclusions and limitations.
