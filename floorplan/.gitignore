@@ -1,0 +1,8 @@
+# Floorplan keeps its map out of git: this ignores everything in this folder, this file included.
+*
+# Except the .gitignore file itself and architecture graph
+!descriptions/
+!descriptions/**
+!.gitignore
+!architecture.json
+!plan.json
