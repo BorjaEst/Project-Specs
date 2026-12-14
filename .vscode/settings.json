@@ -1,0 +1,12 @@
+{
+    // Copilot configuration for agents
+    "chat.agentFilesLocations": {
+        ".agents/agents": true
+    },
+    "chat.agentSkillsLocations": {
+        ".agents/skills": true
+    },
+    "chat.instructionsFilesLocations": {
+        ".agents/instructions": true
+    }
+}
