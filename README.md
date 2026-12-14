@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Establish a human-oriented organization of the specification that complements the semantic architecture represented by Floorplan.
+Establish a human-oriented organization of the specification that complements the semantic specification graph represented by Specplan.
 
 The specification is decomposed into cohesive, independently maintainable documents connected through explicit semantic relationships. This decomposition supports selective context retrieval, but it does not necessarily establish a coherent reading progression for humans.
 
@@ -10,19 +10,19 @@ The objective is to organize the same specification collection into a comprehens
 
 ## Complementary views
 
-Floorplan and MkDocs provide two complementary views of the same authoritative specification collection.
+Specplan and MkDocs provide two complementary views of the same authoritative specification collection.
 
 ![Semantic navigation and human-oriented reading structure](assets/specification-views.svg)
 
-| Perspective | Floorplan | MkDocs |
-| --- | --- | --- |
-| Primary purpose | Semantic navigation | Human comprehension |
-| Organization | Relational graph | Hierarchical navigation |
-| Navigation | Explicit semantic relationships | Topics and reading progression |
-| Context retrieval | Selective and responsibility-oriented | Progressive and subject-oriented |
-| Structure | Non-linear | Structured and ordered |
+| Perspective       | Specplan                                                | MkDocs                           |
+| ----------------- | ------------------------------------------------------- | -------------------------------- |
+| Primary purpose   | Semantic navigation                                     | Human comprehension              |
+| Organization      | Assertion graph with a configured vocabulary            | Hierarchical navigation          |
+| Navigation        | Explicit semantic relationships                         | Topics and reading progression   |
+| Context retrieval | Selective, evidence-bounded and responsibility-oriented | Progressive and subject-oriented |
+| Structure         | Non-linear                                              | Structured and ordered           |
 
-Floorplan identifies meaningful objects and relationships, allowing relevant specifications and references to be located according to a particular responsibility or question. MkDocs organizes the specification documents into a coherent reading structure.
+Specplan identifies meaningful specification objects and evidence-backed assertions, allowing relevant specifications and references to be located according to a particular responsibility or question. MkDocs organizes the specification documents into a coherent reading structure.
 
 Neither view introduces additional normative specification content. Both refer to the same authoritative specification documents.
 
@@ -38,20 +38,20 @@ The navigation defines:
 - The conceptual prerequisites for understanding more specialized subjects.
 - How independently maintained documents form a coherent specification as a whole.
 
-The navigation hierarchy is a reading structure, not the semantic architecture. It may group and order documents differently from the graph or the physical repository structure.
+The navigation hierarchy is a reading structure, not the Specplan graph. It may group and order documents differently from the graph or the physical repository structure.
 
 ## Separation of concerns
 
-| Element | Responsibility |
-| --- | --- |
-| Specification allocation | Identifies the specification documents that must exist. |
-| Specification responsibility | Defines what each document must describe and its boundaries. |
-| Specification documents | Contain authoritative project-specific knowledge. |
-| Floorplan | Represents meaningful knowledge objects and their semantic relationships. |
-| MkDocs navigation | Defines how specification documents are organized for human reading. |
-| External references | Provide authoritative knowledge maintained outside the project. |
+| Element                      | Responsibility                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Specification allocation     | Identifies the specification documents that must exist.                                                       |
+| Specification responsibility | Defines what each document must describe and its boundaries.                                                  |
+| Specification documents      | Contain authoritative project-specific knowledge.                                                             |
+| Specplan                     | Represents meaningful specification objects and evidence-backed assertions with their semantic relationships. |
+| MkDocs navigation            | Defines how specification documents are organized for human reading.                                          |
+| External references          | Provide authoritative knowledge maintained outside the project.                                               |
 
-Specification documents remain the authority for their content. The graph provides relational navigation, while the MkDocs configuration provides reading organization. External knowledge is referenced rather than unnecessarily reproduced.
+Specification documents remain the authority for their content. The Specplan graph provides relational navigation, while the MkDocs configuration provides reading organization. External knowledge is referenced rather than unnecessarily reproduced.
 
 ## Information architecture for human comprehension
 
@@ -69,53 +69,52 @@ The navigation may subsequently serve as a reference for organizing the physical
 
 Theme selection, website deployment and the final directory layout remain outside the scope of this design. The following quickstart describes how to use the two existing navigation mechanisms locally.
 
-
 ## Quickstart
 
-Run the following commands from the project repository root. The specification documents, Floorplan architecture and MkDocs navigation must already be prepared, or be created through their respective authoring workflows. Neither rendering process resolves specification content.
+Run the following commands from the project repository root. The specification documents, Specplan graph and MkDocs navigation must already be prepared, or be created through their respective authoring workflows. Neither rendering process resolves specification content.
 
-### 1. Floorplan — generate and explore the semantic architecture
+### 1. Specplan — validate and explore the semantic specification graph
 
-Floorplan requires Node.js 18 or newer and an installed Floorplan skill. Check Node.js with:
+Specplan requires Node.js 18 or newer and an installed Specplan skill. Check Node.js with:
 
 ```bash
 node --version
 ```
 
-If the skill is not yet available, follow the [Floorplan installation guide](https://github.com/haydenschmitty/floorplan/blob/main/docs/getting-started.md) for your agent. Use the existing project installation when available.
-
-**Generate the planned map.** Invoke the Floorplan skill in the repository and instruct the agent to use the specification allocation, responsibility definitions and semantic relationships as its inputs. Use the blueprint workflow for planned architecture; do not infer implementation from specification placeholders.
-
-When `floorplan/plan.json` and `floorplan/architecture.json` have been prepared for the native blueprint workflow, the corresponding validation and build commands are:
+Use the directory containing the skill's `SKILL.md` as `<specplan-skill-directory>`. Install the locked runtime dependencies once:
 
 ```bash
-node "<floorplan-skill-directory>/scripts/plan.mjs" .
-node "<floorplan-skill-directory>/scripts/build.mjs" .
+npm ci --prefix "<specplan-skill-directory>" --omit=dev --ignore-scripts
 ```
 
-Replace `<floorplan-skill-directory>` with the actual installed skill directory containing `SKILL.md` and `scripts/`. If the project uses an adapted workflow, follow its documented build procedure instead. The native blueprint workflow produces the rendered graph and HTML viewer from the authored architecture and plan.
+**Author the graph.** Specplan models independently identifiable specification objects and evidence-backed assertions. The authoring inputs are:
 
-**Open the generated map.** Open `floorplan/index.html` directly in a browser, or start Floorplan's generated local server:
+- `specplan/specification.json` — the project name, nodes and assertions.
+- `specplan/config.json` — the project vocabulary and persistence settings; when present, it replaces the bundled defaults.
+
+Invoke the Specplan skill in the repository and instruct the agent to use the specification allocation, responsibility definitions and semantic relationships as its inputs. Files and folders do not determine the graph; documents supply the evidence. Follow the skill's modelling guides for object boundaries, assertions and descriptions, and preserve stable identities when the graph already exists.
+
+**Validate and build the map.**
 
 ```bash
-node floorplan/serve.mjs
+node "<specplan-skill-directory>/scripts/build.mjs" . --check
+node "<specplan-skill-directory>/scripts/build.mjs" .
 ```
 
-Open <http://127.0.0.1:4378>. The server enables interactive agent-backed features when supported by the installed agent; the standalone HTML viewer does not require the server for basic navigation.
+Validation checks the v1 JSON structure, the configured vocabulary, unique identifiers and graph integrity. Building emits `specplan/generated/graph.json` and an offline `specplan/generated/index.html`. Replace `<specplan-skill-directory>` with the actual installed skill directory containing `SKILL.md` and `scripts/`. Use the reported output directory when `persistence.outputDirectory` overrides the default.
 
-Stop the server with:
+**Open the generated map.** Open `specplan/generated/index.html` directly in a browser. The viewer needs no scanner, live server or codebase access.
+
+**Query the graph.** Use the query CLI against the generated `graph.json` for exact records or bounded context:
 
 ```bash
-node floorplan/serve.mjs --stop
+node "<specplan-skill-directory>/scripts/query.mjs" specplan/generated/graph.json relationships NODE_ID
+node "<specplan-skill-directory>/scripts/query.mjs" specplan/generated/graph.json freshness .
 ```
 
-**Update the map.** After changing the authored architecture or blueprint, use the installed skill's refresh workflow:
+Relationships keep the original assertion direction and evidence. A traversal or context selection is navigation, not a new claim.
 
-```bash
-node "<floorplan-skill-directory>/scripts/refresh.mjs" .
-```
-
-Do not manually edit generated `graph.json` or `index.html`. Preserve the specification-oriented representation and check reported validation issues. Upstream Floorplan normally ignores its output directory in Git; any decision to version authored architecture files is a project-specific policy, not part of this quickstart.
+**Update the map.** After changing the authoritative sources, update the authoring graph using the skill's maintenance workflow, validate the affected claims and dependencies, then rebuild. Do not manually edit generated `graph.json` or `index.html`. Report unresolved claims outside the graph with their locators. Rebuilding does not reconcile stale authoring data; run the freshness check when the representation may be out of date.
 
 ### 2. MkDocs — preview and build the human-readable specification
 
@@ -154,15 +153,16 @@ If the repository uses a differently named configuration file, select it explici
 ### 3. Maintenance workflow
 
 1. Update the authoritative specification documents when their content changes.
-2. Update the Floorplan architecture when semantic objects or relationships change, then regenerate the map.
+2. Update the Specplan authoring graph when semantic objects or assertions change, validate it, then rebuild the map.
 3. Update the MkDocs navigation when the reading organization or document paths change, then validate the build.
 
 A successful render confirms that the relevant tooling can build its representation; it does not establish scientific correctness, semantic coverage or specification acceptance.
 
 ## Tool references
 
-- [Floorplan — getting started](https://github.com/haydenschmitty/floorplan/blob/main/docs/getting-started.md)
-- [Floorplan — skill workflow](https://github.com/haydenschmitty/floorplan/blob/main/skills/floorplan/SKILL.md)
+- [Specplan — skill workflow](.agents/skills/specplan/SKILL.md)
+- [Specplan — graph contract](.agents/skills/specplan/references/schema.md)
+- [Specplan — maintaining graphs](.agents/skills/specplan/references/maintaining-graphs.md)
 - [MkDocs — getting started](https://www.mkdocs.org/getting-started/)
 - [MkDocs — configuration](https://www.mkdocs.org/user-guide/configuration/)
 - [MkDocs — command-line interface](https://www.mkdocs.org/user-guide/cli/)
